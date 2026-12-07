@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--/**
+ * B2B Customer Module
+ *
+ * @category    QaisarSatti
+ * @package     QaisarSatti_B2BCustomer
+ * @author      Muhammad Qaisar Satti
+ * @Email       qaisarssatti@gmail.com
+ *
+ */
+    */  -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+    	<update id="QaisarSatti_Extensions::qaisarsattiextensions" title="Qaisar Satti Extensions" module="Magento_Backend" sortOrder="77" resource="QaisarSatti_Extensions::qaisarsattiextensions"/>
+        <add id="QaisarSatti_B2BCustomer::b2bcustomerparent" title="B2B Customer" module="QaisarSatti_B2BCustomer" sortOrder="72"  parent="QaisarSatti_Extensions::qaisarsattiextensions" resource="QaisarSatti_B2BCustomer::b2bcustomerparent" />
+        <add id="QaisarSatti_B2BCustomer::b2bcustomerchild" title="Configuration" module="QaisarSatti_B2BCustomer" sortOrder="0" parent="QaisarSatti_B2BCustomer::b2bcustomerparent" action="adminhtml/system_config/edit/section/qaisarsatti_b2bcustomer" resource="QaisarSatti_B2BCustomer::b2bcustomerchild"/>
+    </menu>
+</config>

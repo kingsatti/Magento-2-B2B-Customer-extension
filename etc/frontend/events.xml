@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--/**
+ * B2B Customer Module
+ *
+ * @category    QaisarSatti
+ * @package     QaisarSatti_B2BCustomer
+ * @author      Muhammad Qaisar Satti
+ * @Email       qaisarssatti@gmail.com
+ *
+ */ -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+
+
+    <event name="controller_action_predispatch">
+        <observer name="qaisarsatti_b2bcustomer" instance="QaisarSatti\B2BCustomer\Observer\B2BCustomer"/>
+    </event>
+
+
+</config>
