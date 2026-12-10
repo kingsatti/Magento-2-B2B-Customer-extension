@@ -14,3 +14,13 @@ bin/magento module:enable QaisarSatti_B2BCustomer
 bin/magento setup:upgrade
 bin/magento cache:flush
 ```
+
+## Changelog
+
+**1.0.1**
+- Guests can now use the forgot-password, reset-password and account-confirmation pages.
+- Page names are matched case-insensitively.
+- No warning on requests without a User-Agent header.
+
+**1.0.0**
+- First release.

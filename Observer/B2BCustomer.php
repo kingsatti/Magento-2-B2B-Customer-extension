@@ -53,7 +53,9 @@ class B2BCustomer implements ObserverInterface
         $controller = $this->request->getControllerName();
         $action = $this->request->getActionName();
         $route = $this->request->getRouteName();
-        $loginAction = array('login', 'loginPost');
+        $action = strtolower((string) $action);
+        // Login, password reset and account confirmation stay open so guests can get into their account.
+        $loginAction = array('login', 'loginpost', 'forgotpassword', 'forgotpasswordpost', 'createpassword', 'resetpasswordpost', 'confirm', 'confirmation');
         $regAction = array('create', 'createpost');
         if ($this->_customerSession->isLoggedIn()){
             return $this;
@@ -62,7 +64,7 @@ class B2BCustomer implements ObserverInterface
 
             return $this;
         }
-        if($_SERVER['HTTP_USER_AGENT'] == 'googlebot') {
+        if(($_SERVER['HTTP_USER_AGENT'] ?? '') == 'googlebot') {
 
             return $this;
         }
