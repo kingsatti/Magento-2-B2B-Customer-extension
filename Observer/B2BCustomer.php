@@ -26,6 +26,18 @@ class B2BCustomer implements ObserverInterface
      */
     protected $redirect;
 
+    /** @var \Magento\Framework\App\Request\Http */
+    protected $request;
+
+    /** @var \Magento\Customer\Model\Session */
+    protected $_customerSession;
+
+    /** @var \QaisarSatti\B2BCustomer\Helper\Data */
+    protected $helper;
+
+    /** @var \Magento\Store\Model\StoreManagerInterface */
+    protected $storeManager;
+
     public function __construct(
         \Magento\Framework\App\ActionFlag $actionFlag,
         \Magento\Framework\App\Response\RedirectInterface $redirect,
@@ -64,12 +76,8 @@ class B2BCustomer implements ObserverInterface
 
             return $this;
         }
-        if(($_SERVER['HTTP_USER_AGENT'] ?? '') == 'googlebot') {
-
-            return $this;
-        }
-
-        if($route=='customer' and in_array($action,$loginAction))
+        // customer/section/load returns only the visitor's own session data; the login page needs it.
+        if($route=='customer' and (in_array($action,$loginAction) or strtolower((string) $controller)=='section'))
         {
             return $this;
 
